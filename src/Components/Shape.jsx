@@ -6,7 +6,7 @@ const Shape = ({src,classes,onClick}) => {
     <div className={`border-14   rounded-full size-[120px] 
      bg-white flexCenter ${classes} absolute cursor-pointer hover:opacity-70 `}
             onClick={onClick}>
-        <img src={src} alt="paper" className='m-6'/>
+        <img src={src} alt="shape" className='m-6'/>
     </div>
   )
 }

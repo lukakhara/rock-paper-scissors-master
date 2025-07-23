@@ -7,46 +7,50 @@ import scissors from "/src/assets/images/icon-scissors.svg";
 // import lizard from '/src/assets/images/icon-lizard.svg'
 // import spock from '/src/assets/images/icon-spock.svg'
 
-const Body = () => {
-  const SHAPES = {
-    0: { name: 'rock', icon: rockIcon, gradient: 'rockGradient' },
-    1: { name: 'paper', icon: paperIcon, gradient: 'paperGradient' },
-    2: { name: 'scissors', icon: scissorsIcon, gradient: 'scissorsGradient' }
+ const SHAPES = {
+    0: { name: 'rock', icon: rock, gradient: 'rockGradient' },
+    1: { name: 'paper', icon: paper, gradient: 'paperGradient' },
+    2: { name: 'scissors', icon: scissors, gradient: 'scissorsGradient' }
   };
 
-  const Shapes = ["paper", "scissors", "rock"];
+const Body = () => {
+  const [playerChoice, setPlayerChoice] = useState(null);
+  const [computerChoice, setComputerChoice] = useState(null);
+  const [score,setScore] = useState(0)
+  
+   const handlePlayerMove = (move) => {
+    const computerMove = Math.floor(Math.random() * 3); // Random 0-2
+    setPlayerChoice(move);
+    setComputerChoice(computerMove);
+  };
+  
+   const calculateWinner = () => {
+    if (playerChoice === null || computerChoice === null) return null;
+    const result = (playerChoice - computerChoice + 3) % 3;
+    return result === 0 ? 'Tie' : result === 1 ?   'YOU WIN' : 'YOU LOSE';
+  };
 
-  let randomNumber = Math.floor(Math.random() * 3) + 1;
-  console.log(randomNumber);
-
-  const [selectedShape, setSelectedShape] = useState(null);
-
-  console.log(selectedShape);
-
-  const renderSelectedShape = () => {
-    switch (selectedShape) {
-      case "paper":
-        return (
-          <Shape
-            src={paper}
-            onClick={() => setSelectedShape("paper")}
-            classes={"paperGradient static"}
-          />
-        );
-      case "scissors":
-        return (
-          <Shape
-            src={scissors}
-            onClick={() => setSelectedShape("scissors")}
-            classes={"scissorsGradient static"}
-          />
-        );
-      case "rock":
+  const renderChoice = (ShapeNum) => {
+    switch (ShapeNum) {
+      case 0:
         return (
           <Shape
             src={rock}
-            onClick={() => setSelectedShape("rock")}
             classes={"rockGradient static"}
+          />
+        );
+      case 1:
+        return (
+          <Shape
+            src={paper}
+            classes={"paperGradient static"}
+          />
+        );
+      case 2:
+        return (
+          <Shape
+            src={scissors}
+            classes={"scissorsGradient static"}
           />
         );
       default:
@@ -54,43 +58,72 @@ const Body = () => {
     }
   };
 
+const [showComputerChoice, setShowComputerChoice] = useState(false);
+
+useEffect(() => {
+  if (playerChoice !== null) {
+    setShowComputerChoice(false); // Reset on new choice
+    const timer = setTimeout(() => {
+      setShowComputerChoice(true); // Show after delay
+    }, 1000);
+    return () => clearTimeout(timer);
+  }
+}, [playerChoice]); // Run when playerChoice changes
+
+// console.log(computerChoice && renderChoice(computerChoice));
+
   return (
     <>
-      {selectedShape === null ? (
+      {playerChoice === null ? (
         <div
           className="border-2 border-white h-[300px] w-full bg-cover bg-center bg-no-repeat relative 
             bg-[url('/src/assets/images/bg-triangle.svg')] flex flex-col gap-10 md:w-[70%] xl:w-1/2"
         >
           <Shape
+            src={rock}
+            onClick={() => handlePlayerMove(0)}
+            classes={"rockGradient bottom-0 translate-x-[80%]"}
+          />
+          <Shape
             src={paper}
-            onClick={() => setSelectedShape("paper")}
+            onClick={() => handlePlayerMove(1)}
             classes={"paperGradient left-0"}
           />
           <Shape
             src={scissors}
-            onClick={() => setSelectedShape("scissors")}
+            onClick={() => handlePlayerMove(2)}
             classes={"scissorsGradient right-0"}
-          />
-          <Shape
-            src={rock}
-            onClick={() => setSelectedShape("rock")}
-            classes={"rockGradient bottom-0 translate-x-[80%]"}
           />
         </div>
       ) : (
+        <>
         <div
           className="border-2 border-white h-[300px] w-full bg-cover bg-center bg-no-repeat relative 
-                          flex justify-between gap-10 md:w-[70%] xl:w-1/2 text-white"
+                          flex flex-col  gap-10 md:w-[70%] xl:w-1/2 text-white"
         >
-          <div>
-            {renderSelectedShape()}
-            <h1>YOU PICKED</h1>
+          <div className="flex justify-between test">
+                <div>
+                {renderChoice(playerChoice)}
+                <h1>YOU PICKED</h1>
+                </div>
+                <div>
+                 {showComputerChoice ? (
+                    renderChoice(computerChoice)
+                  ) : (
+                    <div className="placeholder">Waiting for computer...</div>
+                  )}
+                  <h1>HOUSE PICKED</h1>
+                </div>
           </div>
-          <div>
-            <Shape src={scissors} classes={"scissorsGradient static"} />
-            <h1>HOUSE PICKED</h1>
+          <div className="test flex flex-col items-center gap-2">
+            <h1 className="text-[2.5rem] font-bold ">{calculateWinner()}</h1>
+            <button className="cursor-pointer bg-white text-Dark-Text px-6 py-2 rounded-[5px]" onClick={() => setPlayerChoice(null)}>PLAY AGAIN</button>
           </div>
+         
+         
         </div>
+       
+        </>
       )}
     </>
   );

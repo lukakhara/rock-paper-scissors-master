@@ -54,4 +54,6 @@ body{
   background: var(--White-Gradient) padding-box,
    var(--Scissors-Gradient) border-box;
 }
-
+.test{
+  @apply border-2 border-red-600
+}
