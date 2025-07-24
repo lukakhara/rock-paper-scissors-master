@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import Shape from "./Shape";
 import triangle from "/src/assets/images/bg-triangle.svg";
@@ -23,8 +22,8 @@ const Body = () => {
     const computerMove = Math.floor(Math.random() * 3);
     setPlayerChoice(move);
     setComputerChoice(computerMove);
-      setShowComputerChoice(false);
-    setShowResults(false)
+     etShowComputerChoice(false);
+    setShowResults(false); 
   };
 
   const calculateWinner = () => {
@@ -33,7 +32,7 @@ const Body = () => {
     return result === 0 ? "Tie" : result === 1 ? "YOU WIN" : "YOU LOSE";
   };
 
-  const renderChoice = (ShapeNum,status) => {
+  const renderChoice = (ShapeNum, status) => {
     switch (ShapeNum) {
       case 0:
         return <Shape src={rock} classes={"rockGradient static "} />;
@@ -49,23 +48,24 @@ const Body = () => {
   const [showComputerChoice, setShowComputerChoice] = useState(false);
   const [showResults, setShowResults] = useState(false);
 
-  useEffect(() => {
-    if (playerChoice !== null) {
-      const timer = setTimeout(() => {
-        setShowComputerChoice(true);
-      }, 1500);
-      return () => clearTimeout(timer);
-    }
-  }, [playerChoice]);
+ useEffect(() => {
+  if (playerChoice !== null) {
+    const timer = setTimeout(() => {
+      setShowComputerChoice(true); 
+    }, 1000);
+    return () => clearTimeout(timer);
+  }
+}, [playerChoice]);
 
-  useEffect(() => {
-    if (playerChoice !== null) {
-      const timer = setTimeout(() => {
-        setShowResults(true);
-      }, 2000);
-      return () => clearTimeout(timer);
-    }
-  }, [playerChoice]);
+useEffect(() => {
+  if (playerChoice !== null) {
+    const timer = setTimeout(() => {
+      setShowResults(true); 
+    }, 2000);
+    return () => clearTimeout(timer);
+  }
+}, [playerChoice]);
+
   return (
     <>
       {playerChoice === null ? (
@@ -102,28 +102,29 @@ const Body = () => {
               </div>
               <div>
                 {showComputerChoice ? (
-                renderChoice(computerChoice)
-              ) : (
-                <div className="size-[120px] bg-gray-800 rounded-full"></div>
-              )}
+                  renderChoice(computerChoice)
+                ) : (
+                  <div className="size-[120px] bg-gray-800 rounded-full"></div>
+                )}
                 <h1>HOUSE PICKED</h1>
               </div>
             </div>
             <div className=" flex flex-col items-center gap-2">
-                  {showResults ? (
+              {showResults ? (
                 <>
-                  <h1 className="text-[2.5rem] font-bold ">{calculateWinner()}</h1>
-              <button
-                className="cursor-pointer bg-white text-Dark-Text px-6 py-2 rounded-[5px]"
-                onClick={() => setPlayerChoice(null)}
-              >
-                PLAY AGAIN
-              </button>
+                  <h1 className="text-[2.5rem] font-bold ">
+                    {calculateWinner()}
+                  </h1>
+                  <button
+                    className="cursor-pointer bg-white text-Dark-Text px-6 py-2 rounded-[5px]"
+                    onClick={() => setPlayerChoice(null)}
+                  >
+                    PLAY AGAIN
+                  </button>
                 </>
               ) : (
                 <h1></h1>
               )}
-              
             </div>
           </div>
         </>
