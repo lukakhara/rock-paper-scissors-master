@@ -33,10 +33,10 @@ const Body = () => {
     return result === 0 ? "Tie" : result === 1 ? "YOU WIN" : "YOU LOSE";
   };
 
-  const renderChoice = (ShapeNum) => {
+  const renderChoice = (ShapeNum,status) => {
     switch (ShapeNum) {
       case 0:
-        return <Shape src={rock} classes={"rockGradient static winner"} />;
+        return <Shape src={rock} classes={"rockGradient static "} />;
       case 1:
         return <Shape src={paper} classes={"paperGradient static"} />;
       case 2:
@@ -46,14 +46,14 @@ const Body = () => {
     }
   };
 
-const [showComputerChoice, setShowComputerChoice] = useState(false);
+  const [showComputerChoice, setShowComputerChoice] = useState(false);
   const [showResults, setShowResults] = useState(false);
 
   useEffect(() => {
     if (playerChoice !== null) {
       const timer = setTimeout(() => {
         setShowComputerChoice(true);
-      }, 1000);
+      }, 1500);
       return () => clearTimeout(timer);
     }
   }, [playerChoice]);
@@ -70,7 +70,7 @@ const [showComputerChoice, setShowComputerChoice] = useState(false);
     <>
       {playerChoice === null ? (
         <div
-          className="border-2 border-white h-[300px] w-full bg-cover bg-center bg-no-repeat relative 
+          className=" border-white h-[300px] w-full bg-cover bg-center bg-no-repeat relative 
             bg-[url('/src/assets/images/bg-triangle.svg')] flex flex-col gap-10 md:w-[70%] xl:w-1/2"
         >
           <Shape
@@ -92,7 +92,7 @@ const [showComputerChoice, setShowComputerChoice] = useState(false);
       ) : (
         <>
           <div
-            className="border-2 border-white h-[300px] w-full bg-cover bg-center bg-no-repeat relative 
+            className=" h-[300px] w-full bg-cover bg-center bg-no-repeat relative 
                           flex flex-col  gap-10 md:w-[70%] xl:w-1/2 text-white"
           >
             <div className="flex justify-between ">
@@ -101,7 +101,11 @@ const [showComputerChoice, setShowComputerChoice] = useState(false);
                 <h1>YOU PICKED</h1>
               </div>
               <div>
-                    {renderChoice(computerChoice)}
+                {showComputerChoice ? (
+                renderChoice(computerChoice)
+              ) : (
+                <div className="size-[120px] bg-gray-800 rounded-full"></div>
+              )}
                 <h1>HOUSE PICKED</h1>
               </div>
             </div>
