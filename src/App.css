@@ -28,6 +28,9 @@ body{
 --Spock-Gradient: linear-gradient(hsl(189, 59%, 53%),  hsl(189, 58%, 57%));
 --Radial-Gradient: linear-gradient(hsl(214, 47%, 23%),  hsl(237, 49%, 15%));
 --White-Gradient:linear-gradient(hsl(0, 0%, 100%), hsl(0, 0%, 100%));
+--color-white1:hsl(0, 0%, 50%);
+--color-white2:hsl(0, 0%, 50%);
+--color-white3:hsl(0, 0%, 50%);
 }
 .element {
   background: var(--Paper-Gradient);
@@ -43,6 +46,7 @@ body{
   border:18px solid transparent;
   background: var(--White-Gradient) padding-box,
    var(--Rock-Gradient) border-box;
+  color:hsl(0, 0%, 100%);
 }
 .paperGradient{
   border:18px solid transparent;
@@ -54,6 +58,25 @@ body{
   background: var(--White-Gradient) padding-box,
    var(--Scissors-Gradient) border-box;
 }
+
+
 .test{
-  @apply border-2 border-red-600
+  @apply border-2 border-red-600 
+}
+/* copy */
+/* .winner {
+  box-shadow: 0 0 0 20px #293251, 0 0 0 50px #232c4b, 0 0 0 70px #1e2949;
+  animation: winner 1s ease forwards;
+} */
+.winner {
+  box-shadow: 0 0 0 20px #1d2238, 0 0 0 40px #212740, 0 0 0 70px #252c48;
+  animation: winner 1s ease forwards;
+}
+@keyframes winner {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }

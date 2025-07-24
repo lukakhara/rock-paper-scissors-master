@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import Shape from "./Shape";
 import triangle from "/src/assets/images/bg-triangle.svg";
@@ -22,7 +23,8 @@ const Body = () => {
     const computerMove = Math.floor(Math.random() * 3);
     setPlayerChoice(move);
     setComputerChoice(computerMove);
-    setShowComputerChoice(false);
+      setShowComputerChoice(false);
+    setShowResults(false)
   };
 
   const calculateWinner = () => {
@@ -34,7 +36,7 @@ const Body = () => {
   const renderChoice = (ShapeNum) => {
     switch (ShapeNum) {
       case 0:
-        return <Shape src={rock} classes={"rockGradient static"} />;
+        return <Shape src={rock} classes={"rockGradient static winner"} />;
       case 1:
         return <Shape src={paper} classes={"paperGradient static"} />;
       case 2:
@@ -44,19 +46,26 @@ const Body = () => {
     }
   };
 
-  const [ShowComputerChoice, setShowComputerChoice] = useState(false);
+const [showComputerChoice, setShowComputerChoice] = useState(false);
+  const [showResults, setShowResults] = useState(false);
 
-  console.log(ShowComputerChoice);
   useEffect(() => {
     if (playerChoice !== null) {
       const timer = setTimeout(() => {
         setShowComputerChoice(true);
-      },
-         3000);
+      }, 1000);
       return () => clearTimeout(timer);
     }
   }, [playerChoice]);
 
+  useEffect(() => {
+    if (playerChoice !== null) {
+      const timer = setTimeout(() => {
+        setShowResults(true);
+      }, 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [playerChoice]);
   return (
     <>
       {playerChoice === null ? (
@@ -86,28 +95,31 @@ const Body = () => {
             className="border-2 border-white h-[300px] w-full bg-cover bg-center bg-no-repeat relative 
                           flex flex-col  gap-10 md:w-[70%] xl:w-1/2 text-white"
           >
-            <div className="flex justify-between test">
+            <div className="flex justify-between ">
               <div>
                 {renderChoice(playerChoice)}
                 <h1>YOU PICKED</h1>
               </div>
               <div>
-                {ShowComputerChoice ?  
-                  (renderChoice(computerChoice))
-                  :
-                  (<div>loading</div>)
-                }
+                    {renderChoice(computerChoice)}
                 <h1>HOUSE PICKED</h1>
               </div>
             </div>
-            <div className="test flex flex-col items-center gap-2">
-              <h1 className="text-[2.5rem] font-bold ">{calculateWinner()}</h1>
+            <div className=" flex flex-col items-center gap-2">
+                  {showResults ? (
+                <>
+                  <h1 className="text-[2.5rem] font-bold ">{calculateWinner()}</h1>
               <button
                 className="cursor-pointer bg-white text-Dark-Text px-6 py-2 rounded-[5px]"
                 onClick={() => setPlayerChoice(null)}
               >
                 PLAY AGAIN
               </button>
+                </>
+              ) : (
+                <h1></h1>
+              )}
+              
             </div>
           </div>
         </>
