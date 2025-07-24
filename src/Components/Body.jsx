@@ -22,7 +22,7 @@ const Body = () => {
     const computerMove = Math.floor(Math.random() * 3);
     setPlayerChoice(move);
     setComputerChoice(computerMove);
-     etShowComputerChoice(false);
+    setShowComputerChoice(false);
     setShowResults(false); 
   };
 
@@ -48,20 +48,21 @@ const Body = () => {
   const [showComputerChoice, setShowComputerChoice] = useState(false);
   const [showResults, setShowResults] = useState(false);
 
- useEffect(() => {
-  if (playerChoice !== null) {
-    const timer = setTimeout(() => {
-      setShowComputerChoice(true); 
-    }, 1000);
-    return () => clearTimeout(timer);
-  }
-}, [playerChoice]);
+useEffect(() => {
+    if (playerChoice !== null) {
+      const timer = setTimeout(() => {
+        setShowComputerChoice(true);
+      },
+         1000);
+      return () => clearTimeout(timer);
+    }
+  }, [playerChoice]);
 
 useEffect(() => {
   if (playerChoice !== null) {
     const timer = setTimeout(() => {
       setShowResults(true); 
-    }, 2000);
+    }, 1500);
     return () => clearTimeout(timer);
   }
 }, [playerChoice]);
