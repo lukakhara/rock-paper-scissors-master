@@ -13,10 +13,9 @@ const SHAPES = {
   2: { name: "scissors", icon: scissors, gradient: "scissorsGradient" },
 };
 
-const Body = () => {
+const Body = ({setScore}) => {
   const [playerChoice, setPlayerChoice] = useState(null);
   const [computerChoice, setComputerChoice] = useState(null);
-  const [score, setScore] = useState(0);
 
   const handlePlayerMove = (move) => {
     const computerMove = Math.floor(Math.random() * 3);
@@ -25,11 +24,23 @@ const Body = () => {
     setShowComputerChoice(false);
     setShowResults(false); 
   };
+  
+
+  useEffect(() => {
+  if (playerChoice !== null && computerChoice !== null) {
+    const timer = setTimeout(() => {
+      const result = (playerChoice - computerChoice + 3) % 3;
+      if (result === 1) setScore(prev => prev + 1);
+      if (result === 2) setScore(prev => Math.max(0, prev - 1));
+    }, 1500);
+    return () => clearTimeout(timer);
+  }
+}, [playerChoice, computerChoice]);
 
   const calculateWinner = () => {
     if (playerChoice === null || computerChoice === null) return null;
     const result = (playerChoice - computerChoice + 3) % 3;
-    return result === 0 ? "Tie" : result === 1 ? "YOU WIN" : "YOU LOSE";
+    return result === 0 ? "Tie" : result === 1 ?  "YOU WIN" : "YOU LOSE";
   };
 
   const renderChoice = (ShapeNum, status) => {

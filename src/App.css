@@ -68,7 +68,7 @@ body{
   box-shadow: 0 0 0 20px #293251, 0 0 0 50px #232c4b, 0 0 0 70px #1e2949;
   animation: winner 1s ease forwards;
 } */
-.winner:first-child{
+.winner{
   box-shadow: 0 0 0 20px #1d2238, 0 0 0 40px #212740, 0 0 0 70px #252c48;
   animation: winner 1s ease forwards;
 }

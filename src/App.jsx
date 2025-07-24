@@ -7,7 +7,7 @@ import closeIcon from "/src/assets/images/icon-close.svg";
 
 function App() {
   const [RulesShowed, setRulesShowed] = useState(false);
-  console.log(RulesShowed);
+  const [score,setScore] = useState(0);
 
   return (
     <>
@@ -25,8 +25,8 @@ function App() {
       ) : (
         <div className="min-h-screen  background nunito-sans-normal  ">
           <div className="w-[90%] min-h-[inherit]  m-auto flex flex-col justify-around items-center gap-10">
-            <Header />
-            <Body />
+            <Header score={score}/>
+            <Body setScore={setScore}/>
             <button
               className="rounded-[5px] w-[20%] border-white 
                           text-white border-2 px-14  py-2 flexCenter

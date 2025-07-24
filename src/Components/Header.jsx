@@ -2,8 +2,7 @@ import { useState } from 'react'
 import logo from '/src/assets/images/logo.svg'
 
 
-function Header() {
-  const [score,setScore] = useState(0)
+function Header({score}) {
 
   return (
     <div className='w-full border-2 border-Header-Outline rounded-[5px] p-3 flex 
