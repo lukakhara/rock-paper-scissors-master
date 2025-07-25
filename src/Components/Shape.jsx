@@ -9,7 +9,7 @@ const Shape = ({ src, classes, onClick }) => {
         after:absolute after:inset-0 after:bg-white after:rounded-full after:z-[5] choise`}
       onClick={onClick}
     >
-      <img src={src} alt="shape" className="relative z-20 " />
+      <img src={src} alt="shape" className="relative z-20  " />
     </button>
   );
 };

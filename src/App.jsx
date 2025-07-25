@@ -28,9 +28,9 @@ function App() {
             <Header score={score}/>
             <Body setScore={setScore}/>
             <button
-              className="rounded-[5px] w-[20%] border-white 
-                          text-white border-2 px-14  py-2 flexCenter
-                            tracking-widest cursor-pointer hover:opacity-80 xl:self-end md:"
+              className="rounded-[5px] px-10 border-white 
+                          text-white border-1  font-light py-2 flexCenter
+                            tracking-widest cursor-pointer hover:opacity-80 xl:self-end "
               onClick={() => setRulesShowed(true)}
             >
               RULES

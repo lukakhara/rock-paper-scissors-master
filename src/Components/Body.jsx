@@ -88,7 +88,7 @@ useEffect(() => {
           <Shape
             src={paper}
             onClick={() => handlePlayerMove(1)}
-            classes="before:[background:var(--Paper-Gradient)]  bottom-10 right-10 xl:left-10"
+            classes="before:[background:var(--Paper-Gradient)]   bottom-10 right-10 xl:left-10"
           />
             <Shape
               src={scissors}
