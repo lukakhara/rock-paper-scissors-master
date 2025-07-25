@@ -46,11 +46,11 @@ const Body = ({setScore}) => {
   const renderChoice = (ShapeNum, status) => {
     switch (ShapeNum) {
       case 0:
-        return <Shape src={rock} classes={"rockGradient static "} />;
+        return <Shape src={rock} classes={"before:[background:var(--Rock-Gradient)]  "} />;
       case 1:
-        return <Shape src={paper} classes={"paperGradient static"} />;
+        return <Shape src={paper} classes={"before:[background:var(--Paper-Gradient)] "} />;
       case 2:
-        return <Shape src={scissors} classes={"scissorsGradient static"} />;
+        return <Shape src={scissors} classes={"before:[background:var(--Scissors-Gradient)]  "} />;
       default:
         return null;
     }
@@ -82,23 +82,25 @@ useEffect(() => {
     <>
       {playerChoice === null ? (
         <div
-          className=" border-white h-[300px] w-full bg-cover bg-center bg-no-repeat relative 
-            bg-[url('/src/assets/images/bg-triangle.svg')] flex flex-col gap-10 md:w-[70%] xl:w-1/2"
+          className="w-[80%] md:w-1/2  h-[16rem] test grid grid-cols-2 place-items-center relative  
+          inset-0 bg-[url('/src/assets/images/bg-triangle.svg')] bg-no-repeat bg-center bg-contain"
         >
-          <Shape
-            src={rock}
-            onClick={() => handlePlayerMove(0)}
-            classes={"rockGradient bottom-0 translate-x-[80%]"}
-          />
           <Shape
             src={paper}
             onClick={() => handlePlayerMove(1)}
-            classes={"paperGradient left-0"}
+            classes="before:[background:var(--Paper-Gradient)]  bottom-10 right-10 xl:left-10"
           />
+            <Shape
+              src={scissors}
+              onClick={() => handlePlayerMove(2)}
+              classes="before:[background:var(--Scissors-Gradient)] bottom-10 left-10 xl:-left-10"
+              
+            />
           <Shape
-            src={scissors}
-            onClick={() => handlePlayerMove(2)}
-            classes={"scissorsGradient right-0"}
+            src={rock}
+            onClick={() => handlePlayerMove(0)}
+            classes="before:[background:var(--Rock-Gradient)] col-span-2"
+            
           />
         </div>
       ) : (
@@ -110,7 +112,7 @@ useEffect(() => {
             <div className="flex justify-between ">
               <div>
                 {renderChoice(playerChoice)}
-                <h1>YOU PICKED</h1>
+                <h1 className="mt-5">YOU PICKED</h1>
               </div>
               <div>
                 {showComputerChoice ? (
@@ -118,7 +120,7 @@ useEffect(() => {
                 ) : (
                   <div className="size-[120px] bg-gray-800 rounded-full"></div>
                 )}
-                <h1>HOUSE PICKED</h1>
+                <h1 className="mt-5">HOUSE PICKED</h1>
               </div>
             </div>
             <div className=" flex flex-col items-center gap-2">

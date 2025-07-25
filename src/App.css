@@ -18,19 +18,22 @@ body{
 }
 
 @theme{
---color-Dark-Text: hsl(229, 25%, 31%);
---color-Score-Text: hsl(229, 64%, 46%);
---color-Header-Outline: hsl(217, 16%, 45%);
---Scissors-Gradient:linear-gradient(hsl(39, 89%, 49%), hsl(40, 84%, 53%));
---Paper-Gradient: linear-gradient(hsl(230, 89%, 62%), hsl(230, 89%, 65%));
---Rock-Gradient: linear-gradient( hsl(349, 71%, 52%), hsl(349, 70%, 56%));
---Lizard-Gradient: linear-gradient(hsl(261, 73%, 60%), hsl(261, 72%, 63%));
---Spock-Gradient: linear-gradient(hsl(189, 59%, 53%),  hsl(189, 58%, 57%));
---Radial-Gradient: linear-gradient(hsl(214, 47%, 23%),  hsl(237, 49%, 15%));
---White-Gradient:linear-gradient(hsl(0, 0%, 100%), hsl(0, 0%, 100%));
+--color-Dark-Text:hsl(229, 25%, 31%);
+--color-Score-Text:hsl(229, 64%, 46%);
+--color-Header-Outline:hsl(217, 16%, 45%);
+--Scissors-Gradient:linear-gradient(hsl(39, 89%, 49%),hsl(40, 84%, 53%));
+--Paper-Gradient:linear-gradient(hsl(230, 89%, 62%),hsl(230, 89%, 65%));
+--Rock-Gradient:linear-gradient(hsl(349, 71%, 52%),hsl(349, 70%, 56%));
+--Lizard-Gradient:linear-gradient(hsl(261, 73%, 60%),hsl(261, 72%, 63%));
+--Spock-Gradient:linear-gradient(hsl(189, 59%, 53%),hsl(189, 58%, 57%));
+--Radial-Gradient:linear-gradient(hsl(214, 47%, 23%),hsl(237, 49%, 15%));
+--White-Gradient:linear-gradient(hsl(0, 0%, 100%),hsl(0, 0%, 100%));
 --color-white1:hsl(0, 0%, 50%);
 --color-white2:hsl(0, 0%, 50%);
 --color-white3:hsl(0, 0%, 50%);
+--color-Dark-Text: hsl(229, 25%, 31%);
+--shadow-light:#00000026;
+--shadow-med:#0000004d;
 }
 .element {
   background: var(--Paper-Gradient);
@@ -42,23 +45,15 @@ body{
  @apply flex items-center justify-center
 }
 
-.rockGradient{
-  border:18px solid transparent;
-  background: var(--White-Gradient) padding-box,
-   var(--Rock-Gradient) border-box;
-  color:hsl(0, 0%, 100%);
-}
-.paperGradient{
-  border:18px solid transparent;
-  background: var(--White-Gradient) padding-box,
-   var(--Paper-Gradient) border-box;
-}
-.scissorsGradient{
-  border:18px solid transparent;
-  background: var(--White-Gradient) padding-box,
-   var(--Scissors-Gradient) border-box;
-}
-
+/* .rockGradient::before{
+  position: absolute;
+  content: '';
+  inset: -15%;
+  z-index: -10;
+  border:red solid 3px;
+  box-shadow:outset 5px 5px 5px rgba(0,0,0,0.2);
+  background: var(--Rock-Gradient);
+} */
 
 .test{
   @apply border-2 border-red-600 
@@ -79,4 +74,15 @@ body{
   to {
     opacity: 1;
   }
+}
+.choice-btn:focus {
+  opacity: 1;
+  box-shadow: 0 0 0 2rem #223351;
+  z-index: -2;
+}
+.choise::after{
+  box-shadow: inset 0 0.4rem #00000026;
+}
+.choise::before{
+  box-shadow: inset 0 -0.4rem 0 0 #0000004d;
 }
