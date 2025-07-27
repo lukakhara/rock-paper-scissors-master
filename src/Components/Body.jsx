@@ -43,14 +43,15 @@ const Body = ({setScore}) => {
     return result === 0 ? "Tie" : result === 1 ?  "YOU WIN" : "YOU LOSE";
   };
 
-  const renderChoice = (ShapeNum, status) => {
+
+  const renderChoice = (ShapeNum, status='') => {
     switch (ShapeNum) {
       case 0:
-        return <Shape src={rock} classes={"before:[background:var(--Rock-Gradient)]  "} />;
+        return <Shape src={rock} classes={`before:[background:var(--Rock-Gradient)] ${status}   `} />;
       case 1:
-        return <Shape src={paper} classes={"before:[background:var(--Paper-Gradient)] "} />;
+        return <Shape src={paper} classes={`before:[background:var(--Paper-Gradient)] ${status} `} />;
       case 2:
-        return <Shape src={scissors} classes={"before:[background:var(--Scissors-Gradient)]  "} />;
+        return <Shape src={scissors} classes={`before:[background:var(--Scissors-Gradient)] ${status}  `} />;
       default:
         return null;
     }
@@ -78,29 +79,29 @@ useEffect(() => {
   }
 }, [playerChoice]);
 
+
+
   return (
     <>
       {playerChoice === null ? (
         <div
-          className="w-[80%] md:w-1/2  h-[16rem] test grid grid-cols-2 place-items-center relative  
+          className="w-[80%] md:w-1/2  h-[16rem] grid grid-cols-2 place-items-center relative  
           inset-0 bg-[url('/src/assets/images/bg-triangle.svg')] bg-no-repeat bg-center bg-contain"
         >
           <Shape
             src={paper}
             onClick={() => handlePlayerMove(1)}
-            classes="before:[background:var(--Paper-Gradient)]   bottom-10 right-10 xl:left-10"
+            classes="before:[background:var(--Paper-Gradient)]   bottom-10 right-10 lg:left-5 xl:left-15"
           />
             <Shape
               src={scissors}
               onClick={() => handlePlayerMove(2)}
-              classes="before:[background:var(--Scissors-Gradient)] bottom-10 left-10 xl:-left-10"
-              
+              classes="before:[background:var(--Scissors-Gradient)] bottom-10 left-10 lg:-left-5  xl:-left-15"
             />
           <Shape
             src={rock}
             onClick={() => handlePlayerMove(0)}
             classes="before:[background:var(--Rock-Gradient)] col-span-2"
-            
           />
         </div>
       ) : (
@@ -110,17 +111,28 @@ useEffect(() => {
                           flex flex-col  gap-10 md:w-[70%] xl:w-1/2 text-white"
           >
             <div className="flex justify-between ">
-              <div>
-                {renderChoice(playerChoice)}
-                <h1 className="mt-5">YOU PICKED</h1>
+              <div className="">
+                {/* {renderChoice(playerChoice)} */}
+                {
+                  (
+                  calculateWinner() === "YOU WIN" 
+                    ? renderChoice(playerChoice,'winner') 
+                    : renderChoice(playerChoice)
+                )}
+                <h1 className="mt-5 z-12 relative">YOU PICKED</h1>
               </div>
               <div>
                 {showComputerChoice ? (
-                  renderChoice(computerChoice)
+                  // renderChoice(computerChoice)
+                  (
+                  calculateWinner() === "YOU LOSE" 
+                    ? renderChoice(computerChoice,'winner') 
+                    : renderChoice(computerChoice)
+                )
                 ) : (
                   <div className="size-[120px] bg-gray-800 rounded-full"></div>
                 )}
-                <h1 className="mt-5">HOUSE PICKED</h1>
+                <h1 className="mt-5 z-12 relative">HOUSE PICKED</h1>
               </div>
             </div>
             <div className=" flex flex-col items-center gap-2">

@@ -45,16 +45,6 @@ body{
  @apply flex items-center justify-center
 }
 
-/* .rockGradient::before{
-  position: absolute;
-  content: '';
-  inset: -15%;
-  z-index: -10;
-  border:red solid 3px;
-  box-shadow:outset 5px 5px 5px rgba(0,0,0,0.2);
-  background: var(--Rock-Gradient);
-} */
-
 .test{
   @apply border-2 border-red-600 
 }
