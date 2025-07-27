@@ -9,6 +9,7 @@ function App() {
   const [RulesShowed, setRulesShowed] = useState(false);
   const [score, setScore] = useState(0);
 
+
   const useWindowWidth = () => {
     const [width, setWidth] = useState(window.innerWidth);
 
@@ -26,10 +27,11 @@ function App() {
 
   return (
     <>
+      {/* mobile size rules  */}
       {windowWidth<768 && RulesShowed ? (
-        <div className="test min-h-screen w-full bg-white flex  flex-col items-center justify-around">
+        <div className="min-h-screen w-full bg-white flex  flex-col items-center justify-around">
           <h1 className="text-[2rem]  font-bold text-Dark-Text">RULES</h1>
-          <img src={rulesImage} className="" alt="" />
+          <img src={rulesImage}  alt="rules image" />
           <button>
             <img
               src={closeIcon}
@@ -41,13 +43,13 @@ function App() {
         </div>
       
       ) : (
-        <div className="min-h-screen  background nunito-sans-normal  ">
-          <div className="w-[90%] min-h-[inherit]  m-auto flex flex-col justify-around items-center gap-10">
+        <div className="min-h-screen  background barlow-semibold">
+          <div className="w-[90%]  min-h-[inherit]  m-auto flex flex-col justify-around  items-center ">
             <Header score={score} />
             <Body setScore={setScore} />
             <button
               className="rounded-[5px] px-10 border-white 
-                          text-white border-1  font-light py-2 flexCenter
+                          text-white border-1  barlow-semibold font-light py-2 flexCenter
                             tracking-widest cursor-pointer hover:opacity-80 xl:self-end "
               onClick={() => setRulesShowed(true)}
             >
@@ -60,7 +62,7 @@ function App() {
             bg-white   flex-col items-center justify-around rounded-[5px]"
             >
               <div className="flex justify-between w-full px-8">
-                <h1 className="text-[2rem] font-bold text-Dark-Text">RULES</h1>
+                <h1 className="text-[2rem] barlow-bold text-Dark-Text pb-4">RULES</h1>
                 <button>
                   <img
                     src={closeIcon}
@@ -71,7 +73,7 @@ function App() {
                 </button>
               </div>
 
-              <img src={rulesImage} className="w-[80%]" alt="" />
+              <img src={rulesImage} className="w-[80%]" alt="rules image" />
             </div>
           )}
         </div>
