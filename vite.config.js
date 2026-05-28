@@ -5,5 +5,6 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(),tailwindcss()],
+  base: '/rock-paper-scissors-master/',
   assetsInclude: ['**/*.svg'], // Explicitly include SVGs
 });
