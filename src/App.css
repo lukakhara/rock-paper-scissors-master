@@ -31,8 +31,8 @@ body {
   --color-Dark-Text: hsl(229, 25%, 31%);
   --shadow-light: #00000026;
   --shadow-med: #0000004d;
-  --color-custom-color:#5a586a;
-  --color-hover:hsl(349, 71%, 52%);
+  --color-custom-color: #5a586a;
+  --color-hover: hsl(349, 71%, 52%);
 }
 .element {
   background: var(--Paper-Gradient);
@@ -50,8 +50,9 @@ body {
   box-shadow: 0 0 0 90px #1d2238, 0 0 0 140px #212740, 0 0 0 190px hsla(228, 32%, 21%,70%);
   animation: winner 2s ease forwards;
 } */
- .winner {
-  box-shadow: 0 0 0 90px hsla(0, 0%, 100%,5%), 0 0 0 140px hsla(0, 0%, 100%,4%), 0 0 0 190px hsla(0, 0%, 100%,3%);
+.winner {
+  box-shadow: 0 0 0 90px hsla(0, 0%, 100%, 5%),
+    0 0 0 140px hsla(0, 0%, 100%, 4%), 0 0 0 190px hsla(0, 0%, 100%, 3%);
   animation: winner 2s ease forwards;
 }
 @keyframes winner {

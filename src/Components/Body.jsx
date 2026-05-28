@@ -29,7 +29,7 @@ const Body = ({ setScore }) => {
     setShowWinner(false);
   };
 
-  // adding interactive for score 
+  // adding interactive for score
   useEffect(() => {
     if (playerChoice !== null && computerChoice !== null) {
       const timer = setTimeout(() => {
@@ -41,7 +41,7 @@ const Body = ({ setScore }) => {
     }
   }, [playerChoice, computerChoice]);
 
-    // calculate winner 
+  // calculate winner
   const calculateWinner = () => {
     if (playerChoice === null || computerChoice === null) return null;
     const result = (playerChoice - computerChoice + 3) % 3;
@@ -64,7 +64,7 @@ const Body = ({ setScore }) => {
           <Shape
             src={paper}
             classes={`before:[background:var(--Paper-Gradient)] ${status} `}
-              playerChoice={playerChoice}
+            playerChoice={playerChoice}
           />
         );
       case 2:
@@ -81,20 +81,19 @@ const Body = ({ setScore }) => {
   };
 
   useEffect(() => {
-  if (playerChoice !== null) {
-    const timers = [
-      setTimeout(() => setShowComputerChoice(true), 1000),
-      setTimeout(() => {
-        setShowResults(true);
-        // Add additional delay for winner animation
-        setTimeout(() => setShowWinner(true), 500); // 0.5s after results show
-      }, 1500)
-    ];
-    
-    return () => timers.forEach(timer => clearTimeout(timer));
-  }
-}, [playerChoice]);
+    if (playerChoice !== null) {
+      const timers = [
+        setTimeout(() => setShowComputerChoice(true), 1000),
+        setTimeout(() => {
+          setShowResults(true);
+          // Add additional delay for winner animation
+          setTimeout(() => setShowWinner(true), 500); // 0.5s after results show
+        }, 1500),
+      ];
 
+      return () => timers.forEach((timer) => clearTimeout(timer));
+    }
+  }, [playerChoice]);
 
   return (
     <>
@@ -122,21 +121,23 @@ const Body = ({ setScore }) => {
       ) : (
         <>
           <main
-            className={` h-[25rem]  w-full relative ${showResults  ?  'md:w-[65%]':'md:w-[40%]'}
+            className={` h-[25rem]  w-full relative ${
+              showResults ? "md:w-[65%]" : "md:w-[40%]"
+            }
                           flex flex-col justify-between  xl:gap-2 ml-2 gap-8 md:w-[30%] text-white`}
           >
             <div className="w-full flex justify-between   text-center sm:mx-0">
-            {/* player Choice */}
+              {/* player Choice */}
               <div className="flex flex-col gap-10  ">
                 {calculateWinner() === "YOU WIN"
-                  ? renderChoice(playerChoice, showWinner ? "winner" : '')
+                  ? renderChoice(playerChoice, showWinner ? "winner" : "")
                   : renderChoice(playerChoice)}
                 <h1 className="pb-8 md:mt-0 z-12 relative  xl:order-1 tracking-widest md:text-[1.5] xl:text-[1.7rem]">
                   YOU PICKED
                 </h1>
               </div>
               {/* results  for desktop */}
-               <div className="hidden sm:flex flex-col justify-center items-center gap-2 z-15  ">
+              <div className="hidden sm:flex flex-col justify-center items-center gap-2 z-15  ">
                 {showResults ? (
                   <>
                     <h1 className="text-[2.5rem] xl:text-[3.5rem] font-bold ">
@@ -153,18 +154,22 @@ const Body = ({ setScore }) => {
                 ) : (
                   <></>
                 )}
-              </div> 
+              </div>
               {/* computer Choice */}
               <div className="text-center flex flex-col gap-10">
                 {showComputerChoice ? (
                   // renderChoice(computerChoice)
                   calculateWinner() === "YOU LOSE" ? (
-                    renderChoice(computerChoice, showWinner ? "winner" : '' )
+                    renderChoice(computerChoice, showWinner ? "winner" : "")
                   ) : (
                     renderChoice(computerChoice)
                   )
                 ) : (
-                  <div className={`size-[100px] bg-gray-800 rounded-full md:order-11 ${playerChoice!=null ? 'xl:size-[200px]' : ''} `}></div>
+                  <div
+                    className={`size-[100px] bg-gray-800 rounded-full md:order-11 ${
+                      playerChoice != null ? "xl:size-[200px]" : ""
+                    } `}
+                  ></div>
                 )}
                 <h1 className="pb-8 md:mt-0 z-12 relative  xl:order-1 tracking-widest md:text-[1.5] xl:text-[1.7rem]">
                   HOUSE PICKED
